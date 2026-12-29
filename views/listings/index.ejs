@@ -1,0 +1,105 @@
+<% layout('/layouts/boilerplate') %>
+
+<%= success %>
+<body>
+    <div id="filters">
+  <a href="/listings" class="filter">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>Trending</p>
+  </a>
+
+  <a href="/listings?category=rooms" class="filter">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>Rooms</p>
+  </a>
+
+  <a href="/listings?category=mountains" class="filter">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Amazing Views</p>
+  </a>
+
+  <a href="/listings?category=iconic-cities" class="filter">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Mountain & City</p>
+  </a>
+
+  <a href="/listings?category=beach" class="filter">
+    <div><i class="fa-solid fa-umbrella-beach"></i></div>
+    <p>Beach</p>
+  </a>
+
+  <a href="/listings?category=farms" class="filter">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>Farms</p>
+  </a>
+
+  <a href="/listings?category=castles" class="filter">
+    <div><i class="fa-brands fa-fort-awesome"></i></div>
+    <p>Castles</p>
+  </a>
+
+  <a href="/listings?category=pools" class="filter">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Amazing Pools</p>
+  </a>
+
+  <a href="/listings?category=camping" class="filter">
+    <div><i class="fa-solid fa-tent-arrow-down-to-line"></i></div>
+    <p>Camping</p>
+  </a>
+
+  <a href="/listings?category=domes" class="filter">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+  </a>
+
+  <a href="/listings?category=boats" class="filter">
+   <div><i class="fa-solid fa-ship"></i></div>
+   <p>Boats</p>
+  </a>
+
+    <div class="tax-toggle">
+      <div class="form-check form-switch d-flex align-items-center gap-5 ">
+        <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
+        <input class="form-check-input  button-gst" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+      </div>
+    </div>
+      
+  </div>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3 ">
+     <% for(let listing of allListings) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+    <div class="card col listing-card" >
+    <img src="<%= listing.image.url %>" class="card-img-top" alt=""  style="height: 18rem;">
+   <div class="card-body">
+    <div class="card-img-overlay">
+    <h4 class="card-title" style="color: black;"><b> <%= listing.title %></b></h4>
+    <p class="card-text"></p>
+    <p class="card-text"></p>
+  </div>
+    <h5 class="card-title"><b><%= listing.title %> </b></h5>
+     <h6 class="card-location"><i class="fa-solid fa-location-dot"></i>
+     <%= listing.location %></h6>
+    <small class="text-muted">₹<%= listing.price.toLocaleString("en-IN") %> / night</small>
+    <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
+  </div>
+</div>
+</a>
+ <% } %>
+    </div>
+</body>
+
+<script>
+  let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+  taxSwitch.addEventListener("click", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for(info of taxInfo ) {
+      if(info.style.display != "inline"){
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+    }
+  })
+</script>
