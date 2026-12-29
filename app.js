@@ -20,8 +20,6 @@ const listingsRouter = require("./Routes/listings.js");
 const reviewsRouter = require("./Routes/reviews.js");
 const userRouter = require("./Routes/user.js");
 
-// const MONGO_URL = "mongodb://127.0.0.1:27017/wonderlust";
-
 const dbUrl = process.env.ATLASDB_URL; // Atlas DataBase
 
 app.set("view engine", "ejs");
